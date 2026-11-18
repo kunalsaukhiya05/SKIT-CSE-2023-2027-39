@@ -1,3 +1,4 @@
+// Sprint 4: Invite Share Modal [Kunal Saukhiya]
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
 
