@@ -24,6 +24,7 @@ const telemetryRouter = require("./routes/telemetry.route");
 const syncAuditRouter = require("./routes/syncAudit.route");
 const ruralAnalyticsRouter = require("./routes/ruralAnalytics.route");
 const networkAuditRouter = require("./routes/networkAudit.route");
+const healthCheckRouter = require("./routes/healthCheck.route");
 
 // Database Connection
 DBConnection();
@@ -67,6 +68,7 @@ app.use("/api/telemetry", telemetryRouter);
 app.use("/api/sync-audit", syncAuditRouter);
 app.use("/api/rural-analytics", ruralAnalyticsRouter);
 app.use("/api/network-audit", networkAuditRouter);
+app.use("/api/health", healthCheckRouter);
 
 // Health check
 app.get("/", (req, res) => {
