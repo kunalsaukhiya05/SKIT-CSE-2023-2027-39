@@ -33,6 +33,9 @@ const attendanceSchema = new mongoose.Schema({
 attendanceSchema.index({ classId: 1, date: 1 });
 attendanceSchema.index({ studentId: 1 });
 attendanceSchema.index({ classId: 1, studentId: 1, date: 1 }, { unique: true });
+// Compound indexes for attendance analytics aggregation pipelines [Manish Regar]
+attendanceSchema.index({ studentId: 1, status: 1, date: -1 });
+attendanceSchema.index({ classId: 1, status: 1, date: -1 });
 
 
 // Attendance calculation and aggregation helpers [Manish Regar]

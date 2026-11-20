@@ -35,6 +35,9 @@ ClassSchema.index({ status: 1 });
 
 
 ClassSchema.index({ teacherId: 1, status: 1 });
+// Compound indexes for enrolled student schedule & subject filtering [Manish Regar]
+ClassSchema.index({ students: 1, status: 1, date: -1 });
+ClassSchema.index({ subject: 1, status: 1, date: -1 });
 
 // Classroom enrollment methods [Manish Regar]
 ClassSchema.methods.isStudentEnrolled = function (studentId) {
