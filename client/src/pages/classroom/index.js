@@ -1,3 +1,4 @@
+// Sprint 4: Classroom Module Barrel Export [Kunal Saukhiya]
 export { default as ClassroomDashboard } from './ClassroomDashboard';
 export { default as ClassroomLayout } from './ClassroomLayout';
 export { default as ClassSettings } from './ClassSettings';
