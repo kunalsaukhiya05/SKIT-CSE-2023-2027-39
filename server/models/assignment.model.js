@@ -62,6 +62,9 @@ const assignmentSchema = new mongoose.Schema({
 assignmentSchema.index({ teacherId: 1 });
 assignmentSchema.index({ classId: 1 });
 assignmentSchema.index({ deadline: 1 });
+// Compound indexes for active class assignments and teacher dashboard queries [Manish Regar]
+assignmentSchema.index({ classId: 1, status: 1, deadline: 1 });
+assignmentSchema.index({ teacherId: 1, status: 1, createdAt: -1 });
 
 const assignmentModel = mongoose.model("Assignment", assignmentSchema);
 

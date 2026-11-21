@@ -82,6 +82,10 @@ const noteSchema = new mongoose.Schema({
 
 noteSchema.index({ subject: 1, topic: 1 });
 noteSchema.index({ classId: 1, createdAt: -1 });
+// Compound & text indexes for fast rural catalog search [Manish Regar]
+noteSchema.index({ subject: 1, category: 1, createdAt: -1 });
+noteSchema.index({ teacherId: 1, createdAt: -1 });
+noteSchema.index({ title: "text", subject: "text", topic: "text" });
 
 // Query helpers [Manish Regar]
 noteSchema.statics.findBySubject = function (subject) {

@@ -56,6 +56,9 @@ const submissionSchema = new mongoose.Schema({
 
 submissionSchema.index({ assignmentId: 1, studentId: 1 }, { unique: true });
 submissionSchema.index({ studentId: 1 });
+// Compound indexes for submission punctuality and grading queue lookups [Manish Regar]
+submissionSchema.index({ studentId: 1, status: 1, submittedAt: -1 });
+submissionSchema.index({ assignmentId: 1, status: 1 });
 
 const submissionModel = mongoose.model("Submission", submissionSchema);
 
