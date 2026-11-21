@@ -1,4 +1,4 @@
-﻿const notificationModel = require("../models/notification.model");
+const notificationModel = require("../models/notification.model");
 
 // Get notifications for a user
 const getNotifications = async (req, res) => {

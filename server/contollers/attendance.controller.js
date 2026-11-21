@@ -1,4 +1,4 @@
-﻿const attendanceModel = require("../models/attendance.model");
+const attendanceModel = require("../models/attendance.model");
 
 // Mark attendance (Teacher)
 const markAttendance = async (req, res) => {
