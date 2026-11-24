@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState, lazy, Suspense } from "react";
+// Sprint 4: Final Route Audit [Kunal Saukhiya]
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import Signup from "./pages/auth/Signup";
@@ -151,6 +152,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
