@@ -1,3 +1,4 @@
+// Sprint 4: ConnectionStatus Component [Kunal Saukhiya]
 import React, { useState, useEffect } from 'react';
 
 const ConnectionStatus = ({ quality }) => {
@@ -66,3 +67,4 @@ const ConnectionStatus = ({ quality }) => {
 };
 
 export default ConnectionStatus;
+
