@@ -75,8 +75,8 @@ const ChatPanel = ({ isOpen, onClose, currentUser, roomId }) => {
                     messages.map((msg) => {
                         const isOwn = msg.sender === (currentUser?.name || 'You');
                         return (
-                            <div key={msg.id} className={lex  + String(isOwn ? 'justify-end' : 'justify-start')}>
-                                <div className={max-w-[85%] rounded-2xl px-3.5 py-2  + String(isOwn ? 'bg-teal-600 text-white rounded-br-md' : 'bg-white text-gray-900 border border-gray-200 rounded-bl-md shadow-sm')}>
+                            <div key={msg.id} className={`flex ${isOwn ? 'justify-end' : 'justify-start'}`}>
+                                <div className={`max-w-[85%] rounded-2xl px-3.5 py-2 ${isOwn ? 'bg-teal-600 text-white rounded-br-md' : 'bg-white text-gray-900 border border-gray-200 rounded-bl-md shadow-sm'}`}>
                                     {!isOwn && (
                                         <div className="flex items-center gap-1.5 mb-1">
                                             <span className="text-xs font-semibold text-teal-600">{msg.sender}</span>
@@ -86,7 +86,7 @@ const ChatPanel = ({ isOpen, onClose, currentUser, roomId }) => {
                                         </div>
                                     )}
                                     <p className="text-sm leading-relaxed break-words">{msg.text}</p>
-                                    <p className={	ext-[10px] mt-1  + String(isOwn ? 'text-teal-200' : 'text-gray-400')}>{formatTimestamp(msg.timestamp)}</p>
+                                    <p className={`text-[10px] mt-1 ${isOwn ? 'text-teal-200' : 'text-gray-400'}`}>{formatTimestamp(msg.timestamp)}</p>
                                 </div>
                             </div>
                         );
@@ -106,7 +106,7 @@ const ChatPanel = ({ isOpen, onClose, currentUser, roomId }) => {
 
             {/* Input Area */}
             <form onSubmit={handleSendMessage} className="px-3 py-3 bg-white border-t border-gray-200 flex items-center gap-2 flex-shrink-0">
-                <button type="button" onClick={() => setIsEmojiOpen(!isEmojiOpen)} className={p-2 rounded-lg transition-colors  + String(isEmojiOpen ? 'bg-teal-100 text-teal-600' : 'hover:bg-gray-100 text-gray-500')}>
+                <button type="button" onClick={() => setIsEmojiOpen(!isEmojiOpen)} className={`p-2 rounded-lg transition-colors ${isEmojiOpen ? 'bg-teal-100 text-teal-600' : 'hover:bg-gray-100 text-gray-500'}`}>
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z" clipRule="evenodd" />
                     </svg>

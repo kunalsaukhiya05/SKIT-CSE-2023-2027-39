@@ -5,12 +5,12 @@ const ScreenShareOverlay = ({ isSharing, sharerName, onStopSharing, isCurrentUse
 
     return (
         <div className="absolute top-14 left-0 right-0 z-30">
-            <div className={mx-4 rounded-lg px-4 py-2.5 flex items-center justify-between shadow-lg  + String(isCurrentUser ? 'bg-teal-600 text-white' : 'bg-blue-600 text-white')}>
+            <div className={`mx-4 rounded-lg px-4 py-2.5 flex items-center justify-between shadow-lg ${isCurrentUser ? 'bg-teal-600 text-white' : 'bg-blue-600 text-white'}`}>
                 <div className="flex items-center gap-3">
                     <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse" />
                     <div>
                         <p className="text-sm font-semibold">
-                            {isCurrentUser ? 'You are sharing your screen' : ${sharerName || 'Someone'} is sharing their screen}
+                            {isCurrentUser ? 'You are sharing your screen' : `${sharerName || 'Someone'} is sharing their screen`}
                         </p>
                         <p className="text-xs opacity-80">
                             {isCurrentUser ? 'Everyone in the class can see your screen' : 'Viewing shared screen'}

@@ -10,7 +10,7 @@ export const Badge = ({ children, variant = 'info', className = '' }) => {
     };
 
     return (
-        <span className={inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium \ \}>
+        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${variants[variant] || variants.info} ${className}`}>
             {children}
         </span>
     );

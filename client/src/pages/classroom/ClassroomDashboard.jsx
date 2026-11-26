@@ -89,8 +89,8 @@ const ClassroomDashboard = () => {
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-xl font-bold text-gray-900">My Classrooms</h2>
                     <div className="flex bg-gray-200 rounded-lg p-0.5">
-                        <button onClick={() => setViewMode('grid')} className={px-3 py-1.5 rounded-md text-sm font-medium transition-colors  + String(viewMode === 'grid' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600')}>Grid</button>
-                        <button onClick={() => setViewMode('list')} className={px-3 py-1.5 rounded-md text-sm font-medium transition-colors  + String(viewMode === 'list' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600')}>List</button>
+                        <button onClick={() => setViewMode('grid')} className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'grid' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>Grid</button>
+                        <button onClick={() => setViewMode('list')} className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${viewMode === 'list' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>List</button>
                     </div>
                 </div>
 
@@ -130,7 +130,7 @@ const StatCard = ({ icon, label, value, color }) => {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
             <div className="flex items-center gap-3">
-                <div className={w-10 h-10 rounded-lg flex items-center justify-center text-lg  + String(colorMap[color] || colorMap.blue)}>{icon}</div>
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-lg ${colorMap[color] || colorMap.blue}`}>{icon}</div>
                 <div>
                     <p className="text-2xl font-bold text-gray-900">{value}</p>
                     <p className="text-xs text-gray-500">{label}</p>
@@ -148,7 +148,7 @@ const DashboardClassCard = ({ cls, onEnter, isTeacher }) => {
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all overflow-hidden group">
-            <div className={h-2  + String(isLive ? 'bg-green-500' : isPast ? 'bg-gray-300' : 'bg-teal-500')} />
+            <div className={`h-2 ${isLive ? 'bg-green-500' : isPast ? 'bg-gray-300' : 'bg-teal-500'}`} />
             <div className="p-5">
                 <div className="flex items-start justify-between mb-3">
                     <div className="min-w-0 flex-1">
@@ -163,7 +163,7 @@ const DashboardClassCard = ({ cls, onEnter, isTeacher }) => {
                     {cls.teacherName && <div className="flex items-center gap-2"><span>👨‍🏫</span><span>{cls.teacherName}</span></div>}
                 </div>
                 {cls.roomId && (
-                    <button onClick={() => onEnter(cls.roomId)} className={w-full py-2.5 rounded-lg font-medium text-sm transition-colors  + String(isLive ? 'bg-green-600 hover:bg-green-700 text-white' : 'bg-teal-600 hover:bg-teal-700 text-white')}>
+                    <button onClick={() => onEnter(cls.roomId)} className={`w-full py-2.5 rounded-lg font-medium text-sm transition-colors ${isLive ? 'bg-green-600 hover:bg-green-700 text-white' : 'bg-teal-600 hover:bg-teal-700 text-white'}`}>
                         {isLive ? 'Join Live Class' : 'Enter Classroom'}
                     </button>
                 )}
@@ -179,7 +179,7 @@ const DashboardClassRow = ({ cls, onEnter, isTeacher }) => {
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center gap-4 hover:shadow-md transition-all">
-            <div className={w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0  + String(isLive ? 'bg-green-500' : 'bg-teal-500')}>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0 ${isLive ? 'bg-green-500' : 'bg-teal-500'}`}>
                 {cls.title?.charAt(0)?.toUpperCase() || '?'}
             </div>
             <div className="flex-1 min-w-0">

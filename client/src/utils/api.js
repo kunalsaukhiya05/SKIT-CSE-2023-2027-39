@@ -16,9 +16,9 @@ api.interceptors.request.use(
         
         // Attach whichever token exists
         if (studentToken) {
-            config.headers.Authorization = Bearer \;
+            config.headers.Authorization = `Bearer ${studentToken}`;
         } else if (teacherToken) {
-            config.headers.Authorization = Bearer \;
+            config.headers.Authorization = `Bearer ${teacherToken}`;
         }
         
         return config;

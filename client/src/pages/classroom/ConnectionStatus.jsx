@@ -47,11 +47,11 @@ const ConnectionStatus = ({ quality }) => {
     if (!isVisible && quality === 'good') return null;
 
     return (
-        <div className={inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium  + String(config.bgColor) + ' ' + String(config.textColor)} onClick={() => setIsVisible(true)}>
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${config.bgColor} ${config.textColor}`} onClick={() => setIsVisible(true)}>
             {/* Signal Bars */}
             <div className="flex items-end gap-0.5 h-3">
                 {[1, 2, 3, 4].map((bar) => (
-                    <div key={bar} className={w-1 rounded-sm transition-all  + String(bar <= config.bars ? config.color : 'bg-gray-300')} style={{ height: ${bar * 25}% }} />
+                    <div key={bar} className={`w-1 rounded-sm transition-all ${bar <= config.bars ? config.color : 'bg-gray-300'}`} style={{ height: `${bar * 25}%` }} />
                 ))}
             </div>
             <span>{config.label}</span>

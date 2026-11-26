@@ -49,7 +49,7 @@ const ParticipantSidebar = ({ participants = [], isOpen, onClose, role, onMutePa
                     { key: 'teachers', label: 'Teachers', count: teacherCount },
                     { key: 'students', label: 'Students', count: studentCount }
                 ].map((tab) => (
-                    <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={lex-1 py-2.5 text-xs font-medium transition-colors  + String(activeTab === tab.key ? 'text-teal-600 border-b-2 border-teal-600 bg-teal-50' : 'text-gray-500 hover:text-gray-700')}>
+                    <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={`flex-1 py-2.5 text-xs font-medium transition-colors ${activeTab === tab.key ? 'text-teal-600 border-b-2 border-teal-600 bg-teal-50' : 'text-gray-500 hover:text-gray-700'}`}>
                         {tab.label} ({tab.count})
                     </button>
                 ))}
@@ -96,7 +96,7 @@ const ParticipantItem = ({ participant, isTeacher, onMute, onRemove }) => {
     return (
         <div className="px-4 py-3 hover:bg-gray-50 transition-colors flex items-center gap-3" onMouseEnter={() => setShowActions(true)} onMouseLeave={() => setShowActions(false)}>
             {/* Avatar */}
-            <div className={w-9 h-9 rounded-full flex items-center justify-center text-white font-semibold text-sm flex-shrink-0  + String(isParticipantTeacher ? 'bg-blue-500' : 'bg-teal-500')}>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white font-semibold text-sm flex-shrink-0 ${isParticipantTeacher ? 'bg-blue-500' : 'bg-teal-500'}`}>
                 {participant.avatar ? (
                     <img src={participant.avatar} alt={participant.name} className="w-full h-full rounded-full object-cover" />
                 ) : initials}
@@ -112,9 +112,9 @@ const ParticipantItem = ({ participant, isTeacher, onMute, onRemove }) => {
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
                     {/* Mic Status */}
-                    <span className={w-2 h-2 rounded-full  + String(participant.isMicOn ? 'bg-green-500' : 'bg-red-400')} title={participant.isMicOn ? 'Mic On' : 'Mic Off'} />
+                    <span className={`w-2 h-2 rounded-full ${participant.isMicOn ? 'bg-green-500' : 'bg-red-400'}`} title={participant.isMicOn ? 'Mic On' : 'Mic Off'} />
                     {/* Camera Status */}
-                    <span className={w-2 h-2 rounded-full  + String(participant.isCameraOn ? 'bg-green-500' : 'bg-red-400')} title={participant.isCameraOn ? 'Camera On' : 'Camera Off'} />
+                    <span className={`w-2 h-2 rounded-full ${participant.isCameraOn ? 'bg-green-500' : 'bg-red-400'}`} title={participant.isCameraOn ? 'Camera On' : 'Camera Off'} />
                     <span className="text-[10px] text-gray-400">{participant.joinedAt || ''}</span>
                 </div>
             </div>
