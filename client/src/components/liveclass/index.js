@@ -18,3 +18,11 @@ export { default as ScreenShareQualitySelector } from './ScreenShareQualitySelec
 export { default as ParticipantHandHistoryModal } from './ParticipantHandHistoryModal';
 export { default as LiveClassWhiteboardOverlay } from './LiveClassWhiteboardOverlay';
 export { default as LiveClassRecordingPrompt } from './LiveClassRecordingPrompt';
+
+// Week 16 Additions
+export { default as LowBandwidthClassroomLobby } from './LowBandwidthClassroomLobby';
+export { default as CoHostAssignmentModal } from './CoHostAssignmentModal';
+export { default as LiveQuizBroadcaster } from './LiveQuizBroadcaster';
+export { default as LiveClassShortcutsDrawer } from './LiveClassShortcutsDrawer';
+export { default as LiveClassBandwidthAlert } from './LiveClassBandwidthAlert';
+export { default as LiveAttendanceCheckPulse } from './LiveAttendanceCheckPulse';
