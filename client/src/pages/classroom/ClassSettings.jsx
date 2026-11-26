@@ -1,3 +1,4 @@
+// Sprint 4: Class Settings [Kunal Saukhiya]
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
 
@@ -132,3 +133,4 @@ const ToggleSetting = ({ label, description, name, checked, onChange, disabled }
 );
 
 export default ClassSettings;
+
