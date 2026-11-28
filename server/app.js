@@ -1,4 +1,5 @@
-﻿const express = require("express");
+// Sprint 4: Final server configuration [Kunal Saukhiya]
+const express = require("express");
 const app = express();
 const dotenv = require("dotenv").config();
 const cookieParser = require("cookie-parser");
@@ -73,7 +74,7 @@ app.use("/api/health", healthCheckRouter);
 // Health check
 app.get("/", (req, res) => {
   res.json({
-    message: "Remote Classroom for Rural Colleges â€” API Server Running",
+    message: "Remote Classroom for Rural Colleges — API Server Running",
     status: "OK",
     timestamp: new Date().toISOString(),
   });
@@ -91,6 +92,7 @@ app.use((err, req, res, next) => {
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
+
 
 
 
