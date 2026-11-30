@@ -26,3 +26,7 @@ export { default as LiveQuizBroadcaster } from './LiveQuizBroadcaster';
 export { default as LiveClassShortcutsDrawer } from './LiveClassShortcutsDrawer';
 export { default as LiveClassBandwidthAlert } from './LiveClassBandwidthAlert';
 export { default as LiveAttendanceCheckPulse } from './LiveAttendanceCheckPulse';
+export { default as BreakoutRoomManagerModal } from './BreakoutRoomManagerModal';
+export { default as SessionTranscriptTimeline } from './SessionTranscriptTimeline';
+export { default as LiveCaptionSubtitleBar } from './LiveCaptionSubtitleBar';
+export { default as PostLectureFeedbackCard } from './PostLectureFeedbackCard';
