@@ -39,6 +39,7 @@ import TeacherAttendance from "./pages/attendance/TeacherAttendance";
 import NotificationsPage from "./pages/notifications/NotificationsPage";
 import LiveClassRoomPage from "./pages/liveclass/LiveClassRoomPage";
 import LiveClassParticipantManagerPage from "./pages/liveclass/LiveClassParticipantManagerPage";
+import StudentNotesHubPage from "./pages/notes/StudentNotesHubPage";
 import SystemHealthPage from "./pages/SystemHealthPage";
 // Loading fallback component
 const PageLoader = () => (
@@ -144,6 +145,7 @@ function App() {
           <Route path="/student-attendance" element={<StudentAttendance />} />
           <Route path="/teacher-attendance" element={<TeacherAttendance />} />
           <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/notes-hub" element={<StudentNotesHubPage />} />
           <Route path="/system-health" element={<SystemHealthPage />} />
         </Routes>
       </Suspense>
