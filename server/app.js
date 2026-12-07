@@ -89,9 +89,28 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+const server = app.listen(port, () => {
+  console.log(`Server running on port ${port} [${process.env.NODE_ENV || "development"}]`);
 });
+
+// Graceful shutdown for production deployment restarts [Manish Regar]
+const handleGracefulShutdown = async (signal) => {
+  console.log(`\n[Server] Received ${signal}. Closing HTTP server and MongoDB connection...`);
+  server.close(async () => {
+    try {
+      if (typeof DBConnection.closeDBConnection === "function") {
+        await DBConnection.closeDBConnection();
+      }
+      process.exit(0);
+    } catch (err) {
+      console.error("[Server] Error during graceful shutdown:", err.message);
+      process.exit(1);
+    }
+  });
+};
+
+process.on("SIGINT", () => handleGracefulShutdown("SIGINT"));
+process.on("SIGTERM", () => handleGracefulShutdown("SIGTERM"));
 
 
 
