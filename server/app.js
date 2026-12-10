@@ -8,6 +8,8 @@ const port = process.env.PORT || 4000;
 const DBConnection = require("./DB/DB.connection");
 const cloudinary = require("cloudinary").v2;
 const fileUpload = require("express-fileupload");
+const { requestLogger } = require("./middleware/requestLogger");
+const { responseCacheHeaders } = require("./middleware/responseCacheHeaders");
 
 // Route imports
 const studentRoute = require("./routes/student.route");
@@ -31,6 +33,8 @@ const healthCheckRouter = require("./routes/healthCheck.route");
 DBConnection();
 
 // Middleware
+app.use(requestLogger());
+app.use(responseCacheHeaders());
 app.use(cookieParser());
 app.use(cors({
   origin: true,

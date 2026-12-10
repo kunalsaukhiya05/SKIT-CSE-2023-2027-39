@@ -41,6 +41,7 @@ import LiveClassRoomPage from "./pages/liveclass/LiveClassRoomPage";
 import LiveClassParticipantManagerPage from "./pages/liveclass/LiveClassParticipantManagerPage";
 import StudentNotesHubPage from "./pages/notes/StudentNotesHubPage";
 import SystemHealthPage from "./pages/SystemHealthPage";
+import OfflineStatusRibbon from "./components/common/OfflineStatusRibbon";
 // Loading fallback component
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -149,6 +150,7 @@ function App() {
           <Route path="/system-health" element={<SystemHealthPage />} />
         </Routes>
       </Suspense>
+      <OfflineStatusRibbon />
     </Context.Provider>
   );
 }
