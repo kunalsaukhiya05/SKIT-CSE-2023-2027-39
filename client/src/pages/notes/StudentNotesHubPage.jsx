@@ -1,6 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { OfflineNotesLibraryCard } from '../../components/notes';
+import {
+    OfflineNotesLibraryCard,
+    NoteUploadQuickModal,
+    NoteRevisionChecklist
+} from '../../components/notes';
 import NotificationDigestDrawer from '../../components/notifications/NotificationDigestDrawer';
+import UnreadBadgePill from '../../components/notifications/UnreadBadgePill';
 
 /**
  * StudentNotesHubPage
@@ -15,6 +20,7 @@ const StudentNotesHubPage = () => {
     const [onlyBookmarked, setOnlyBookmarked] = useState(false);
     const [previewNote, setPreviewNote] = useState(null);
     const [isDigestOpen, setIsDigestOpen] = useState(false);
+    const [isUploadOpen, setIsUploadOpen] = useState(false);
 
     const [notes, setNotes] = useState([
         {
@@ -134,11 +140,12 @@ const StudentNotesHubPage = () => {
                         </span>
                     </div>
                     <button
-                        onClick={() => setIsDigestOpen(true)}
-                        className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5"
+                        onClick={() => setIsUploadOpen(true)}
+                        className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow transition"
                     >
-                        <span>🔔 Alerts</span>
+                        + Upload Note
                     </button>
+                    <UnreadBadgePill count={2} onClick={() => setIsDigestOpen(true)} />
                 </div>
             </div>
 
@@ -252,6 +259,16 @@ const StudentNotesHubPage = () => {
                     </div>
                 </div>
             )}
+
+            {/* Offline Topic Revision Checklist */}
+            <NoteRevisionChecklist />
+
+            {/* Quick Note Upload Modal */}
+            <NoteUploadQuickModal
+                isOpen={isUploadOpen}
+                onClose={() => setIsUploadOpen(false)}
+                onAddNote={(newNote) => setNotes((prev) => [newNote, ...prev])}
+            />
 
             {/* Slide-over Notification Digest Drawer */}
             <NotificationDigestDrawer
