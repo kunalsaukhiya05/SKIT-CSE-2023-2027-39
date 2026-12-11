@@ -15,7 +15,7 @@ export default function SystemHealthPage() {
   const fetchServerHealth = async () => {
     setLoadingHealth(true);
     try {
-      const resp = await api.get("/health");
+      const resp = await api.get("api/health");
       setServerHealth(resp.data);
     } catch (err) {
       setServerHealth({
