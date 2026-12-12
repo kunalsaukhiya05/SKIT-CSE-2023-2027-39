@@ -6,6 +6,7 @@ const {
   clearChatHistory,
   getSuggestedPrompts,
   getCurriculumSubjects,
+  getChatbotUsageStats,
   submitFeedback,
 } = require("../contollers/chatbot.controller");
 const authStudentToken = require("../middleware/authStudentToken");
@@ -16,6 +17,7 @@ router.get("/history", authStudentToken, getChatHistory);
 router.delete("/history", authStudentToken, clearChatHistory);
 router.get("/suggested-prompts", getSuggestedPrompts);
 router.get("/subjects", getCurriculumSubjects);
+router.get("/stats", getChatbotUsageStats);
 router.post("/feedback/:chatId", authStudentToken, submitFeedback);
 
 module.exports = router;

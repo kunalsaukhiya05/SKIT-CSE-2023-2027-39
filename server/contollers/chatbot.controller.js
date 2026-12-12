@@ -239,9 +239,68 @@ const getCurriculumSubjects = async (req, res) => {
   }
 };
 
+// AI Tutor Usage & Bilingual Telemetry Aggregation [Manish Regar]
+const getChatbotUsageStats = async (req, res) => {
+  try {
+    const [summaryAgg, languageBreakdown] = await Promise.all([
+      chatModel.aggregate([
+        {
+          $group: {
+            _id: null,
+            totalQueries: { $sum: 1 },
+            avgLatencyMs: { $avg: "$latencyMs" },
+            totalTokensUsed: { $sum: "$tokensUsed" },
+            helpfulCount: {
+              $sum: { $cond: [{ $eq: ["$feedback", "helpful"] }, 1, 0] },
+            },
+            offlineFallbackCount: {
+              $sum: { $cond: [{ $ne: ["$source", "gemini"] }, 1, 0] },
+            },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            totalQueries: 1,
+            avgLatencyMs: { $round: [{ $ifNull: ["$avgLatencyMs", 0] }, 1] },
+            totalTokensUsed: 1,
+            helpfulCount: 1,
+            offlineFallbackCount: 1,
+          },
+        },
+      ]),
+      chatModel.aggregate([
+        {
+          $group: {
+            _id: "$language",
+            count: { $sum: 1 },
+          },
+        },
+        { $project: { _id: 0, language: "$_id", count: 1 } },
+      ]),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      summary: summaryAgg[0] || {
+        totalQueries: 0,
+        avgLatencyMs: 0,
+        totalTokensUsed: 0,
+        helpfulCount: 0,
+        offlineFallbackCount: 0,
+      },
+      languageBreakdown,
+    });
+  } catch (err) {
+    console.error("Error aggregating chatbot usage stats:", err);
+    return res.status(500).json({ success: false, message: "Internal Server Error", error: err.message });
+  }
+};
+
 module.exports = {
   getSuggestedPrompts,
   getCurriculumSubjects,
+  getChatbotUsageStats,
   submitFeedback,
   askQuestion,
   getChatHistory,
