@@ -1,16 +1,38 @@
-# GyaanSetu � Demo Ready Checklist
-# Prepared by: Kunal Saukhiya | Sprint 4 Week 16
+# GyaanSetu — Live Demo & Verification Runbook
 
-## Steps to Run Demo
-1. Double-click start.bat in root folder
-2. Wait for: "DataBase Connected" in terminal
-3. Open browser ? http://localhost:5173
-4. Signup as Teacher ? Create Class
-5. Open incognito ? Signup as Student ? Join Class
-6. Start Live Class ? show Whiteboard, Chat, Poll
-7. Open AI Chatbot ? ask a subject question
-8. Show Leaderboard ? Analytics Dashboard
+> **Team**: SKIT-CSE-2023-2027-39 (Kunal Saukhiya, Rishabh Jain, Manish Kumar, Manish Regar)  
+> **Updated**: December 15, 2026 (Sprint 5 Resilience & QA Complete)
 
-## Ports
-- Backend  : http://localhost:4000
-- Frontend : http://localhost:5173
+## 1. Quick Startup
+1. Double-click `start.bat` in the workspace root (`Remote-Classroom-App/run-all.js`).
+2. Confirm terminal output displays:
+   - `Server running on port 4000`
+   - `DataBase Connected`
+   - `VITE ready at http://localhost:5173`
+
+## 2. Live Feature Walkthrough Order
+1. **Teacher Flow**: `/teacherlogin` or `/teachersingup` -> `/create-class` -> Upload Resources & Assignments
+2. **Student Flow** (Incognito Window): `/signup` or `/login` -> `/student-dashboard` -> Join Class
+3. **Live Classroom**: `/live-class/:id` -> Interactive Whiteboard, Chat Panel, Live Poll, Waiting Room
+4. **Rural Resilience & Offline Hub**:
+   - `/notes-hub` — Offline notes library & 2G/3G Lite mode
+   - `/system-health` — Live `/api/health` diagnostics & offline queue inspector
+   - Auto-appearing `OfflineStatusRibbon` during poor/offline connectivity
+5. **AI & Analytics**: `/ai-chatbot` -> `/leaderboard` -> `/analytics`
+
+## 3. Automated Verification Commands
+```bash
+# Client production build check
+cd client && npx vite build
+
+# Server rural utility & middleware verification suites
+cd server
+node tests/ruralNetworkUtils.test.js
+node tests/healthAndMiddleware.test.js
+node tests/dataCleanup.test.js
+```
+
+## 4. Service Endpoints
+- **Frontend**: `http://localhost:5173`
+- **Backend API**: `http://localhost:4000`
+- **Health Probe**: `http://localhost:4000/api/health/ping`
