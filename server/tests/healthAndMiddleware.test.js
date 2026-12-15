@@ -70,4 +70,4 @@ runTest("healthCheck controller exports pingHealth and getSystemHealth handlers"
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed.\n`);
-if (failed > 0) process.exit(1);
+process.exit(failed > 0 ? 1 : 0);
