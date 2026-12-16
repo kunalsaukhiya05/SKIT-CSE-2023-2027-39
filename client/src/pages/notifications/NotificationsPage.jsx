@@ -1,5 +1,10 @@
 ﻿import React, { useState } from "react";
 import { toast } from "react-hot-toast";
+import {
+  AnnouncementBannerComposer,
+  NotificationPreferencesCard,
+  NotificationSchedulePlanner
+} from "../../components/notifications";
 
 const SAMPLE_NOTIFICATIONS = [
   { id: "notif-1", title: "Emergency Broadcast: Weather-Related Rural Grid Outage", sender: "Admin Office", type: "Urgent", time: "2 hours ago", read: false, body: "Due to transmission line maintenance in Bassi & Dausa tehsils, offline attendance mode is active for all scheduled classes today." },
@@ -11,6 +16,8 @@ const SAMPLE_NOTIFICATIONS = [
 const NotificationsPage = () => {
   const [notifications, setNotifications] = useState(SAMPLE_NOTIFICATIONS);
   const [filterType, setFilterType] = useState("All");
+  const [isComposerOpen, setIsComposerOpen] = useState(false);
+  const [showSettingsPanel, setShowSettingsPanel] = useState(false);
 
   const markAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
@@ -41,6 +48,18 @@ const NotificationsPage = () => {
                   {unreadCount} Unread
                 </span>
               )}
+              <button
+                onClick={() => setIsComposerOpen(true)}
+                className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold transition"
+              >
+                + Broadcast
+              </button>
+              <button
+                onClick={() => setShowSettingsPanel(!showSettingsPanel)}
+                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
+              >
+                {showSettingsPanel ? "Hide Planner" : "Preferences & Planner"}
+              </button>
               <button
                 onClick={markAllRead}
                 className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
@@ -94,7 +113,27 @@ const NotificationsPage = () => {
             </div>
           ))}
         </div>
+
+        {showSettingsPanel && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <NotificationPreferencesCard
+              onSavePreferences={() => toast.success("Notification preferences updated")}
+            />
+            <NotificationSchedulePlanner
+              onAddReminder={(rem) => toast.success(`Scheduled reminder: ${rem.label}`)}
+            />
+          </div>
+        )}
       </div>
+
+      <AnnouncementBannerComposer
+        isOpen={isComposerOpen}
+        onClose={() => setIsComposerOpen(false)}
+        onPublish={(newNotif) => {
+          setNotifications((prev) => [newNotif, ...prev]);
+          toast.success("Announcement broadcast published");
+        }}
+      />
     </div>
   );
 };
