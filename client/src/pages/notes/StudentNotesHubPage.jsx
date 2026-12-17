@@ -2,7 +2,10 @@ import React, { useState, useMemo } from 'react';
 import {
     OfflineNotesLibraryCard,
     NoteUploadQuickModal,
-    NoteRevisionChecklist
+    NoteRevisionChecklist,
+    NoteFlashcardPreview,
+    OfflineStorageQuotaWidget,
+    NoteStudyBookmarksPanel
 } from '../../components/notes';
 import NotificationDigestDrawer from '../../components/notifications/NotificationDigestDrawer';
 import UnreadBadgePill from '../../components/notifications/UnreadBadgePill';
@@ -260,8 +263,20 @@ const StudentNotesHubPage = () => {
                 </div>
             )}
 
-            {/* Offline Topic Revision Checklist */}
-            <NoteRevisionChecklist />
+            {/* Offline Revision, Flashcards, Storage & Bookmarks */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <NoteRevisionChecklist />
+                <NoteFlashcardPreview />
+                <OfflineStorageQuotaWidget
+                    usedMb={Number(totalSavedMb)}
+                    cachedFilesCount={cachedCount}
+                />
+                <NoteStudyBookmarksPanel
+                    notes={notes}
+                    onSelectNote={(item) => setPreviewNote(item)}
+                    onRemoveBookmark={handleToggleBookmark}
+                />
+            </div>
 
             {/* Quick Note Upload Modal */}
             <NoteUploadQuickModal
