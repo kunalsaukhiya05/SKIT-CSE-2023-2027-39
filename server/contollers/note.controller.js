@@ -1,6 +1,7 @@
 const noteModel = require("../models/note.model");
 const notificationModel = require("../models/notification.model");
 const cloudinary = require("cloudinary").v2;
+const { PROJECTION_PRESETS, parsePagination } = require("../utils/queryProjectionHelper");
 
 // Upload Study Material / Note (Teacher) [Manish Regar]
 const uploadNote = async (req, res) => {
@@ -108,9 +109,15 @@ const getNotes = async (req, res) => {
       ];
     }
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const { page: safePage, limit: safeLimit, skip } = parsePagination(page, limit);
     const [notes, total] = await Promise.all([
-      noteModel.find(query).sort({ createdAt: -1 }).skip(skip).limit(parseInt(limit)),
+      noteModel
+        .find(query)
+        .select(PROJECTION_PRESETS.NOTE_CATALOG_FIELDS)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(safeLimit)
+        .lean(),
       noteModel.countDocuments(query),
     ]);
 
@@ -118,8 +125,8 @@ const getNotes = async (req, res) => {
       success: true,
       message: "Notes fetched successfully",
       total,
-      page: parseInt(page),
-      totalPages: Math.ceil(total / parseInt(limit)),
+      page: safePage,
+      totalPages: Math.ceil(total / safeLimit),
       notes,
     });
   } catch (err) {
