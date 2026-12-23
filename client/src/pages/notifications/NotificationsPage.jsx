@@ -3,7 +3,9 @@ import { toast } from "react-hot-toast";
 import {
   AnnouncementBannerComposer,
   NotificationPreferencesCard,
-  NotificationSchedulePlanner
+  NotificationSchedulePlanner,
+  NotificationMuteRulesModal,
+  NotificationDeliveryStatusPill
 } from "../../components/notifications";
 
 const SAMPLE_NOTIFICATIONS = [
@@ -18,6 +20,7 @@ const NotificationsPage = () => {
   const [filterType, setFilterType] = useState("All");
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [showSettingsPanel, setShowSettingsPanel] = useState(false);
+  const [isMuteModalOpen, setIsMuteModalOpen] = useState(false);
 
   const markAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
@@ -42,12 +45,19 @@ const NotificationsPage = () => {
               <h1 className="text-2xl font-bold text-gray-900">Notifications & Campus Announcements</h1>
               <p className="text-sm text-gray-500 mt-1">Real-time alerts, class schedules, and administrative emergency notices</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <NotificationDeliveryStatusPill mode="sse" />
               {unreadCount > 0 && (
                 <span className="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-semibold">
                   {unreadCount} Unread
                 </span>
               )}
+              <button
+                onClick={() => setIsMuteModalOpen(true)}
+                className="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
+              >
+                Mute Rules
+              </button>
               <button
                 onClick={() => setIsComposerOpen(true)}
                 className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold transition"
@@ -125,6 +135,12 @@ const NotificationsPage = () => {
           </div>
         )}
       </div>
+
+      <NotificationMuteRulesModal
+        isOpen={isMuteModalOpen}
+        onClose={() => setIsMuteModalOpen(false)}
+        onApplyRules={(rules) => toast.success(`Focus mute rules active (${rules.muteDuration})`)}
+      />
 
       <AnnouncementBannerComposer
         isOpen={isComposerOpen}
