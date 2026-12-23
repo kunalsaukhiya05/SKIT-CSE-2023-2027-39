@@ -92,6 +92,13 @@ function getIntelligentFallback(query, subject = "") {
     }
   }
 
+  // Hindi/Hinglish keyword glossary mapping for offline rural queries [Manish Regar]
+  for (const [term, mappedTopic] of Object.entries(HINDI_ACADEMIC_GLOSSARY)) {
+    if (q.includes(term)) {
+      return `🎓 **GyaanSetu Offline Bilingual Aid (${mappedTopic}):**\n\nAapka sawal **"${term}"** (${mappedTopic}) se sambandhit hai.\n1. **Definition:** Pehle is topic ke basic niyam aur sutra (formulas) revise karein.\n2. **Notes Check:** Study Materials section me "${mappedTopic}" ke PDF notes offline padh sakte hain.\n\n*(Offline fallback mode active — connect to network for detailed Gemini AI explanation.)*`;
+    }
+  }
+
   // Default educational guidance
   return `🎓 **GyaanSetu AI Academic Guidance:**\n\nRegarding your question: "${query}"\n\n1. **Core Concept:** Break this problem down into fundamental definitions and governing formulas.\n2. **Academic Verification:** Review standard lecture notes or reference textbooks for ${subject || "this subject"}.\n3. **Problem-Solving Framework:** List all known parameters, identify the required target, and verify units.\n\n*(Low-bandwidth offline mode active. Connect to network for real-time Google Gemini 1.5 Flash generation.)*`;
 }
@@ -185,10 +192,21 @@ async function callGeminiFlash({ query, history = [], subject = "", topic = "", 
   }
 }
 
+const HINDI_ACADEMIC_GLOSSARY = {
+  samikaran: "Mathematics (Equations & Algebra)",
+  aavyuh: "Mathematics (Matrices & Determinants)",
+  bal: "Physics (Force & Newton's Laws)",
+  gati: "Physics (Kinematics & Motion)",
+  vidyut: "Electrical / Physics (Electricity & Circuits)",
+  sankhya: "Computer Science / Mathematics (Number Systems)",
+  kram: "Computer Science (Sorting & Algorithms)",
+};
+
 module.exports = {
   callGeminiFlash,
   getIntelligentFallback,
   GEMINI_SYSTEM_INSTRUCTION,
   ACADEMIC_PROMPT_TEMPLATES,
   SUBJECT_CURRICULUM_CONTEXT,
+  HINDI_ACADEMIC_GLOSSARY,
 };
