@@ -16,6 +16,7 @@ const TEST_SUITES = [
   "../tests/queryStressBenchmark.test.js",
   "../tests/dataCleanup.test.js",
   "../tests/dbBackupAndStats.test.js",
+  "../tests/projectionsAndGlossary.test.js",
 ];
 
 function runPreDeploymentChecks() {
