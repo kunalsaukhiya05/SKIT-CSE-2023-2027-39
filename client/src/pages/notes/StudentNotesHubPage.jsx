@@ -5,7 +5,10 @@ import {
     NoteRevisionChecklist,
     NoteFlashcardPreview,
     OfflineStorageQuotaWidget,
-    NoteStudyBookmarksPanel
+    NoteStudyBookmarksPanel,
+    NoteAudioSummaryPlayer,
+    NoteTagFilterBar,
+    NoteStudyStreakBanner
 } from '../../components/notes';
 import NotificationDigestDrawer from '../../components/notifications/NotificationDigestDrawer';
 import UnreadBadgePill from '../../components/notifications/UnreadBadgePill';
@@ -24,6 +27,7 @@ const StudentNotesHubPage = () => {
     const [previewNote, setPreviewNote] = useState(null);
     const [isDigestOpen, setIsDigestOpen] = useState(false);
     const [isUploadOpen, setIsUploadOpen] = useState(false);
+    const [selectedTags, setSelectedTags] = useState([]);
 
     const [notes, setNotes] = useState([
         {
@@ -202,7 +206,19 @@ const StudentNotesHubPage = () => {
                         </button>
                     ))}
                 </div>
+
+                <NoteTagFilterBar
+                    selectedTags={selectedTags}
+                    onToggleTag={(tagId) =>
+                        setSelectedTags((prev) =>
+                            prev.includes(tagId) ? prev.filter((t) => t !== tagId) : [...prev, tagId]
+                        )
+                    }
+                    onClearTags={() => setSelectedTags([])}
+                />
             </div>
+
+            <NoteStudyStreakBanner streakDays={6} weeklyGoalTarget={5} notesReviewedThisWeek={cachedCount + 2} />
 
             {/* Notes Grid */}
             {filteredNotes.length === 0 ? (
@@ -263,10 +279,11 @@ const StudentNotesHubPage = () => {
                 </div>
             )}
 
-            {/* Offline Revision, Flashcards, Storage & Bookmarks */}
+            {/* Offline Revision, Flashcards, Audio Recap, Storage & Bookmarks */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <NoteRevisionChecklist />
                 <NoteFlashcardPreview />
+                <NoteAudioSummaryPlayer />
                 <OfflineStorageQuotaWidget
                     usedMb={Number(totalSavedMb)}
                     cachedFilesCount={cachedCount}

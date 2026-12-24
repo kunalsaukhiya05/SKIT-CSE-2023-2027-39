@@ -4,3 +4,6 @@ export { default as NoteRevisionChecklist } from './NoteRevisionChecklist';
 export { default as NoteFlashcardPreview } from './NoteFlashcardPreview';
 export { default as OfflineStorageQuotaWidget } from './OfflineStorageQuotaWidget';
 export { default as NoteStudyBookmarksPanel } from './NoteStudyBookmarksPanel';
+export { default as NoteAudioSummaryPlayer } from './NoteAudioSummaryPlayer';
+export { default as NoteTagFilterBar } from './NoteTagFilterBar';
+export { default as NoteStudyStreakBanner } from './NoteStudyStreakBanner';
