@@ -4,13 +4,18 @@
 
 import React, { useState, useEffect } from "react";
 import NetworkDiagnosticCard from "../components/classroom/NetworkDiagnosticCard";
+import RuralBandwidthBadge from "../components/classroom/RuralBandwidthBadge";
 import { auditOfflineQueues, purgeCorruptedQueue } from "../utils/offlineQueueValidator";
+import { estimateRuralDownload } from "../utils/ruralDownloadEstimator";
+import useNetworkStatus from "../hooks/useNetworkStatus";
 import api from "../utils/api";
 
 export default function SystemHealthPage() {
   const [serverHealth, setServerHealth] = useState(null);
   const [loadingHealth, setLoadingHealth] = useState(false);
   const [queueAudit, setQueueAudit] = useState(null);
+  const { effectiveType } = useNetworkStatus();
+  const samplePackEta = estimateRuralDownload(1500000, effectiveType);
 
   const fetchServerHealth = async () => {
     setLoadingHealth(true);
@@ -41,11 +46,19 @@ export default function SystemHealthPage() {
   return (
     <div className="min-h-screen bg-gray-50 p-6 md:p-10 space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">System Health & Telemetry Diagnostics</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          Monitor rural classroom service integrity, API latency, and offline queue health.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">System Health & Telemetry Diagnostics</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            Monitor rural classroom service integrity, API latency, and offline queue health.
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-1">
+          <RuralBandwidthBadge />
+          <span className="text-[11px] text-gray-400">
+            1.5 MB lecture pack ETA: {samplePackEta.etaLabel}
+          </span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
