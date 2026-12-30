@@ -10,6 +10,7 @@ const cloudinary = require("cloudinary").v2;
 const fileUpload = require("express-fileupload");
 const { requestLogger } = require("./middleware/requestLogger");
 const { responseCacheHeaders } = require("./middleware/responseCacheHeaders");
+const { gracefulPayloadGuard } = require("./utils/gracefulPayloadGuard");
 
 // Route imports
 const studentRoute = require("./routes/student.route");
@@ -35,6 +36,7 @@ DBConnection();
 // Middleware
 app.use(requestLogger());
 app.use(responseCacheHeaders());
+app.use(gracefulPayloadGuard());
 app.use(cookieParser());
 app.use(cors({
   origin: true,

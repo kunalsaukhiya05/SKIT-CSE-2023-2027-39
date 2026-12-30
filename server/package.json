@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node app.js",
     "test": "node scripts/verifyDeploymentDb.js",
-    "test:all": "node scripts/verifyDeploymentDb.js && node tests/healthAndMiddleware.test.js && node tests/ruralNetworkUtils.test.js",
+    "test:all": "node scripts/verifyDeploymentDb.js && node tests/healthAndMiddleware.test.js && node tests/ruralNetworkUtils.test.js && node tests/sessionAndPayloadGuard.test.js && node tests/classroomMetricsAndEta.test.js",
     "db:verify": "node scripts/verifyDeploymentDb.js"
   },
   "author": "",
