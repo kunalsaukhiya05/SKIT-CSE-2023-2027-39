@@ -7,3 +7,5 @@ export { default as AnnouncementBannerComposer } from './AnnouncementBannerCompo
 export { default as NotificationSchedulePlanner } from './NotificationSchedulePlanner';
 export { default as NotificationMuteRulesModal } from './NotificationMuteRulesModal';
 export { default as NotificationDeliveryStatusPill } from './NotificationDeliveryStatusPill';
+export { default as NotificationPriorityFilterBar } from './NotificationPriorityFilterBar';
+export { default as NotificationArchiveDrawer } from './NotificationArchiveDrawer';

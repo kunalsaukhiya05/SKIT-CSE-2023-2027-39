@@ -5,7 +5,9 @@ import {
   NotificationPreferencesCard,
   NotificationSchedulePlanner,
   NotificationMuteRulesModal,
-  NotificationDeliveryStatusPill
+  NotificationDeliveryStatusPill,
+  NotificationPriorityFilterBar,
+  NotificationArchiveDrawer
 } from "../../components/notifications";
 
 const SAMPLE_NOTIFICATIONS = [
@@ -21,6 +23,9 @@ const NotificationsPage = () => {
   const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [showSettingsPanel, setShowSettingsPanel] = useState(false);
   const [isMuteModalOpen, setIsMuteModalOpen] = useState(false);
+  const [isArchiveOpen, setIsArchiveOpen] = useState(false);
+  const [priorityFilter, setPriorityFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("newest");
 
   const markAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
@@ -33,7 +38,14 @@ const NotificationsPage = () => {
     );
   };
 
-  const filtered = notifications.filter((n) => filterType === "All" || n.type === filterType);
+  const filtered = notifications
+    .filter((n) => filterType === "All" || n.type === filterType)
+    .filter((n) => {
+      if (priorityFilter === "unread") return !n.read;
+      if (priorityFilter === "urgent") return n.type === "Urgent";
+      return true;
+    })
+    .sort((a, b) => (sortBy === "unread" ? Number(a.read) - Number(b.read) : 0));
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
@@ -71,6 +83,12 @@ const NotificationsPage = () => {
                 {showSettingsPanel ? "Hide Planner" : "Preferences & Planner"}
               </button>
               <button
+                onClick={() => setIsArchiveOpen(true)}
+                className="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
+              >
+                Archive
+              </button>
+              <button
                 onClick={markAllRead}
                 className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-semibold transition"
               >
@@ -92,6 +110,13 @@ const NotificationsPage = () => {
               </button>
             ))}
           </div>
+
+          <NotificationPriorityFilterBar
+            priorityFilter={priorityFilter}
+            onPriorityChange={setPriorityFilter}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+          />
         </div>
 
         <div className="space-y-3">
@@ -140,6 +165,16 @@ const NotificationsPage = () => {
         isOpen={isMuteModalOpen}
         onClose={() => setIsMuteModalOpen(false)}
         onApplyRules={(rules) => toast.success(`Focus mute rules active (${rules.muteDuration})`)}
+      />
+
+      <NotificationArchiveDrawer
+        isOpen={isArchiveOpen}
+        onClose={() => setIsArchiveOpen(false)}
+        onRestoreNotification={(item) => {
+          setNotifications((prev) => [{ ...item, read: false }, ...prev]);
+          setIsArchiveOpen(false);
+          toast.success("Restored notice to inbox");
+        }}
       />
 
       <AnnouncementBannerComposer
