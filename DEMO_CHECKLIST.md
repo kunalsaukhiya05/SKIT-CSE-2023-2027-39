@@ -1,7 +1,7 @@
 # GyaanSetu — Live Demo & Verification Runbook
 
 > **Team**: SKIT-CSE-2023-2027-39 (Kunal Saukhiya, Rishabh Jain, Manish Kumar, Manish Regar)  
-> **Updated**: December 15, 2026 (Sprint 5 Resilience & QA Complete)
+> **Updated**: December 31, 2026 (Sprint 6 Rural Resilience, QA & Report Sync Complete)
 
 ## 1. Quick Startup
 1. Double-click `start.bat` in the workspace root (`Remote-Classroom-App/run-all.js`).
@@ -16,7 +16,7 @@
 3. **Live Classroom**: `/live-class/:id` -> Interactive Whiteboard, Chat Panel, Live Poll, Waiting Room
 4. **Rural Resilience & Offline Hub**:
    - `/notes-hub` — Offline notes library & 2G/3G Lite mode
-   - `/system-health` — Live `/api/health` diagnostics & offline queue inspector
+   - `/system-health` — Live `/api/health` diagnostics, `RuralBandwidthBadge` download ETA, & offline queue inspector
    - Auto-appearing `OfflineStatusRibbon` during poor/offline connectivity
 5. **AI & Analytics**: `/ai-chatbot` -> `/leaderboard` -> `/analytics`
 
@@ -29,6 +29,8 @@ cd client && npx vite build
 cd server
 node tests/ruralNetworkUtils.test.js
 node tests/healthAndMiddleware.test.js
+node tests/sessionAndPayloadGuard.test.js
+node tests/classroomMetricsAndEta.test.js
 node tests/dataCleanup.test.js
 ```
 
