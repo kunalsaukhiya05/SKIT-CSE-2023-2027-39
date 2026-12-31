@@ -7,3 +7,6 @@ export { default as NoteStudyBookmarksPanel } from './NoteStudyBookmarksPanel';
 export { default as NoteAudioSummaryPlayer } from './NoteAudioSummaryPlayer';
 export { default as NoteTagFilterBar } from './NoteTagFilterBar';
 export { default as NoteStudyStreakBanner } from './NoteStudyStreakBanner';
+export { default as NoteHighlightSnippetModal } from './NoteHighlightSnippetModal';
+export { default as NoteDownloadQueueCard } from './NoteDownloadQueueCard';
+export { default as NoteSubjectProgressGrid } from './NoteSubjectProgressGrid';

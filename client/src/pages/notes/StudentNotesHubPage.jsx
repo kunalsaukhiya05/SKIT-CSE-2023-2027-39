@@ -8,7 +8,10 @@ import {
     NoteStudyBookmarksPanel,
     NoteAudioSummaryPlayer,
     NoteTagFilterBar,
-    NoteStudyStreakBanner
+    NoteStudyStreakBanner,
+    NoteHighlightSnippetModal,
+    NoteDownloadQueueCard,
+    NoteSubjectProgressGrid
 } from '../../components/notes';
 import NotificationDigestDrawer from '../../components/notifications/NotificationDigestDrawer';
 import UnreadBadgePill from '../../components/notifications/UnreadBadgePill';
@@ -28,6 +31,7 @@ const StudentNotesHubPage = () => {
     const [isDigestOpen, setIsDigestOpen] = useState(false);
     const [isUploadOpen, setIsUploadOpen] = useState(false);
     const [selectedTags, setSelectedTags] = useState([]);
+    const [highlightNote, setHighlightNote] = useState(null);
 
     const [notes, setNotes] = useState([
         {
@@ -269,6 +273,15 @@ const StudentNotesHubPage = () => {
 
                         <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
                             <button
+                                onClick={() => {
+                                    setHighlightNote(previewNote);
+                                    setPreviewNote(null);
+                                }}
+                                className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2 rounded-xl transition"
+                            >
+                                ✏️ Highlights
+                            </button>
+                            <button
                                 onClick={() => setPreviewNote(null)}
                                 className="bg-slate-800 hover:bg-slate-700 text-white text-xs px-4 py-2 rounded-xl transition"
                             >
@@ -293,7 +306,15 @@ const StudentNotesHubPage = () => {
                     onSelectNote={(item) => setPreviewNote(item)}
                     onRemoveBookmark={handleToggleBookmark}
                 />
+                <NoteDownloadQueueCard />
+                <NoteSubjectProgressGrid />
             </div>
+
+            <NoteHighlightSnippetModal
+                isOpen={Boolean(highlightNote)}
+                onClose={() => setHighlightNote(null)}
+                noteTitle={highlightNote?.title}
+            />
 
             {/* Quick Note Upload Modal */}
             <NoteUploadQuickModal
